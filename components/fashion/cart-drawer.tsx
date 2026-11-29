@@ -159,21 +159,21 @@ function LoginPromptModal({ open, onClose }: { open: boolean; onClose: () => voi
             {mode === 'signup' && (
               <label>
                 Full name
-                <input value={fullName} onChange={(e) => setFullName(e.target.value)} required placeholder="Your full name" />
+                <input value={fullName} onChange={(e) => setFullName(e.target.value)} autoComplete="name" maxLength={100} required placeholder="Your full name" />
               </label>
             )}
             <label>
               Email
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="you@example.com" />
+              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" maxLength={254} required placeholder="you@example.com" />
             </label>
             <label>
               Password
-              <input type="password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} required placeholder="Min. 8 characters" />
+              <input type="password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required placeholder="Min. 8 characters" />
             </label>
             {mode === 'signup' && (
               <label>
                 Phone
-                <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Optional" />
+                <input value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" maxLength={32} placeholder="Optional" />
               </label>
             )}
             <button className="editorial-button" type="submit" disabled={busy}>
