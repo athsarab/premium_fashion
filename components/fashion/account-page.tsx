@@ -115,8 +115,8 @@ export function AccountPage() {
           <div className="account-panel">
             <div className="account-panel-head"><div><p className="eyebrow">YOUR DETAILS</p><p className="account-email">{user.email}</p></div><button className="account-signout" onClick={signOut}><LogOut size={15} /> Sign out</button></div>
             <form className="account-form" onSubmit={saveProfile}>
-              <label>Full name<input value={fullName} onChange={(event) => setFullName(event.target.value)} required /></label>
-              <label>Phone<input value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="Optional" /></label>
+              <label>Full name<input value={fullName} onChange={(event) => setFullName(event.target.value)} autoComplete="name" maxLength={100} required /></label>
+              <label>Phone<input value={phone} onChange={(event) => setPhone(event.target.value)} autoComplete="tel" maxLength={32} placeholder="Optional" /></label>
               <button className="editorial-button" type="submit" disabled={busy}>Save details <Check size={15} /></button>
             </form>
             {message && <Feedback message={message} onDismiss={() => setMessage(null)} />}
@@ -124,10 +124,10 @@ export function AccountPage() {
         ) : (
           <div className="account-panel">
             <form className="account-form" onSubmit={submit}>
-              {mode === 'signup' && <label>Full name<input value={fullName} onChange={(event) => setFullName(event.target.value)} required /></label>}
-              <label>Email<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></label>
-              <label>Password<input type="password" minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} required /></label>
-              {mode === 'signup' && <label>Phone<input value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="Optional" /></label>}
+              {mode === 'signup' && <label>Full name<input value={fullName} onChange={(event) => setFullName(event.target.value)} autoComplete="name" maxLength={100} required /></label>}
+              <label>Email<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" maxLength={254} required /></label>
+              <label>Password<input type="password" minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required /></label>
+              {mode === 'signup' && <label>Phone<input value={phone} onChange={(event) => setPhone(event.target.value)} autoComplete="tel" maxLength={32} placeholder="Optional" /></label>}
               <button className="editorial-button" type="submit" disabled={busy}>{busy ? 'Please wait' : mode === 'login' ? 'Sign in' : 'Create account'} <ArrowUpRight size={15} /></button>
             </form>
             <div className="account-divider"><span>OR</span></div>

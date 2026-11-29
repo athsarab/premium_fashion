@@ -2,28 +2,33 @@
 
 ## What this app protects
 
-- Every route sends a restrictive Content Security Policy and standard browser security headers.
+- HTML responses receive a per-request nonce-based Content Security Policy and standard browser security headers.
 - Next.js version disclosure is disabled.
+- Production browser source maps are disabled.
 - Production builds now fail on TypeScript errors instead of publishing an unchecked build.
 - The cart is stored in browser `localStorage` only. It contains product names and quantities, not passwords, payment details, or customer records.
-- Authentication and profiles are handled by Supabase. Passwords are never stored by this application; profile rows are protected by Supabase Row Level Security so users can only access their own details.
+- Authentication and profiles are handled by Supabase. Passwords are never stored by this application; profile rows have Row Level Security policies, per-user access checks, and length constraints.
 
 ## Sessions and cookies
 
-This storefront does not currently have accounts, a checkout API, or a server-side session. Do not store login tokens, payment data, or personal customer data in `localStorage` or a client-readable cookie.
+Supabase Auth manages account sessions using its SSR cookie integration; the application does not put auth tokens in `localStorage`. The cart remains in `localStorage` and is not an authoritative order or price record. This storefront has no custom API routes, checkout API, file uploads, or webhook handlers.
 
-When accounts or checkout are added, create the session on the server and set the cookie with:
+When checkout or other state-changing server endpoints are added:
 
 ```text
 HttpOnly; Secure; SameSite=Lax; Path=/
 ```
 
-Use a maintained provider such as Auth.js, Clerk, or the payment provider's hosted checkout rather than implementing password storage or payment handling in the browser. Validate prices, stock, quantities, and order ownership again on the server; never trust values submitted by the cart UI.
+Use a maintained provider such as Supabase Auth or the payment provider's hosted checkout rather than implementing password storage or payment handling in the browser. Validate prices, stock, quantities, and order ownership again on the server; never trust values submitted by the cart UI.
+
+## Controls owned by providers
+
+Supabase handles password hashing and authentication abuse limits. Configure appropriate Auth rate limits, password requirements, and allowed OAuth redirect URLs in the Supabase project dashboard; this frontend cannot enforce those settings. The public anon key is expected in the client and must only be used with RLS enabled. Never put a Supabase service-role key or other secret in a `NEXT_PUBLIC_` variable.
 
 ## Deployment checklist
 
 1. Set `NEXT_PUBLIC_SITE_URL` to the real HTTPS origin.
 2. Serve the site behind HTTPS and keep the HSTS header enabled.
-3. Configure the auth provider's production callback URLs and cookie domain.
+3. Configure Supabase Auth's production callback URLs, allowed redirects, password requirements, and rate limits.
 4. Keep payment processing on a PCI-compliant hosted provider.
-5. Add server-side rate limiting and bot protection to contact, newsletter, login, and checkout endpoints when those endpoints are introduced.
+5. Add server-side validation, authorization, rate limiting, and CSRF protections to any state-changing endpoints when they are introduced.
