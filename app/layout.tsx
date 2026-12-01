@@ -12,5 +12,5 @@ export const metadata: Metadata = { metadataBase: new URL(siteMetadata.siteUrl),
 export const viewport: Viewport = { colorScheme: 'light', themeColor: '#f1eee8' }
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   await connection()
-  return <html lang="en" className={josefinSans.variable}><body>{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
+  return <html lang="en" className={josefinSans.variable}><body>{children}<Analytics /></body></html>
 }
