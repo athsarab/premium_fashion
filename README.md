@@ -6,7 +6,7 @@ This repository is centered around the brand identity of JEILEE’S and includes
 
 ---
 
-## Table of Contents
+## Table of Contents 
 
 - [Overview](#overview)
 - [Project Highlights](#project-highlights)
