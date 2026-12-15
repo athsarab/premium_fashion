@@ -14,7 +14,7 @@ This repository is centered around the brand identity of JEILEE’S and includes
 - [Project Structure](#project-structure) 
 - [Features](#features)
 - [Prerequisites](#prerequisites)
-- [Installation](#installation)
+- [Installation](#installation) 
 - [Environment Variables](#environment-variables)
 - [Running the App](#running-the-app)
 - [Available Scripts](#available-scripts)
