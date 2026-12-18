@@ -527,6 +527,7 @@ h1 i,h2 i { color:#beb7aa; }
 /* ── Responsive: Phone ───────────────────────────────────── */
 @media (max-width: 460px) {
   .hero-actions { align-items:flex-start; flex-direction:column; gap:22px; }
+  .hero-controls { right:6vw; bottom:2vh; }
   .product-grid { grid-template-columns:1fr; }
   .product-card:last-child { grid-column:auto; max-width:none; }
   .product-image { aspect-ratio:4/5; }
