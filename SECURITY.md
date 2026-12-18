@@ -27,7 +27,7 @@ Supabase handles password hashing and authentication abuse limits. Configure app
 
 ## Deployment checklist
 
-1. Set `NEXT_PUBLIC_SITE_URL` to the real HTTPS origin.
+1. Keep the canonical HTTPS origin in `lib/seo.ts` aligned with the production domain.
 2. Serve the site behind HTTPS and keep the HSTS header enabled.
 3. Configure Supabase Auth's production callback URLs, allowed redirects, password requirements, and rate limits.
 4. Keep payment processing on a PCI-compliant hosted provider.
