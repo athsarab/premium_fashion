@@ -63,6 +63,7 @@ function cartReducer(state: CartState, action: CartAction): CartState {
 
 type CartContextValue = {
   items: CartItem[]
+  hydrated: boolean
   count: number
   total: number
   drawerOpen: boolean
@@ -124,9 +125,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const total = useMemo(() => state.items.reduce((s, i) => s + parsePrice(i.price) * i.quantity, 0), [state.items])
 
   const value = useMemo<CartContextValue>(() => ({
-    items: state.items, count, total, drawerOpen: state.drawerOpen, toast: state.toast,
+    items: state.items, hydrated: state.hydrated, count, total, drawerOpen: state.drawerOpen, toast: state.toast,
     addItem, removeItem, updateQty, clearCart, openDrawer, closeDrawer, toggleDrawer, dismissToast,
-  }), [state.items, count, total, state.drawerOpen, state.toast, addItem, removeItem, updateQty, clearCart, openDrawer, closeDrawer, toggleDrawer, dismissToast])
+  }), [state.items, state.hydrated, count, total, state.drawerOpen, state.toast, addItem, removeItem, updateQty, clearCart, openDrawer, closeDrawer, toggleDrawer, dismissToast])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }
