@@ -57,7 +57,7 @@ export function AccountPage() {
       : await supabase.auth.signUp({ email, password, options: { data: { full_name: fullName, phone } } })
     setBusy(false)
     if (result.error) return setMessage({ type: 'error', text: getAuthError(result.error.message) })
-    if (mode === 'signup' && !result.data.session) setMessage({ type: 'success', text: 'Account created. Check your email to confirm your account, then sign in.' })
+    if (mode === 'signup' && !result.data.session) setMessage({ type: 'error', text: 'Your account was created, but instant sign-in is unavailable. Please contact us to finish setting up your account.' })
     else setMessage({ type: 'success', text: mode === 'login' ? 'Welcome back. You are now signed in.' : 'Your account is ready.' })
   }
 

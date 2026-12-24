@@ -118,7 +118,7 @@ function LoginPromptModal({ open, onClose }: { open: boolean; onClose: () => voi
       return setMessage({ type: 'error', text })
     }
     if (mode === 'signup' && !result.data.session) {
-      setMessage({ type: 'success', text: 'Account created! Check your email to confirm, then sign in.' })
+      setMessage({ type: 'error', text: 'Your account was created, but instant sign-in is unavailable. Please contact us to finish setting up your account.' })
     } else {
       setMessage({ type: 'success', text: mode === 'login' ? 'Welcome back! You can now place your order.' : 'Your account is ready. You can now place your order.' })
       // Auto-close after successful login so user can proceed with order
@@ -128,7 +128,7 @@ function LoginPromptModal({ open, onClose }: { open: boolean; onClose: () => voi
 
   async function signInWithGoogle() {
     setBusy(true)
-    const { error } = await getSupabase().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${window.location.origin}/account` } })
+    const { error } = await getSupabase().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${window.location.origin}/?continueOrder=1` } })
     if (error) {
       setBusy(false)
       setMessage({ type: 'error', text: error.message })
@@ -214,7 +214,7 @@ function LoginPromptModal({ open, onClose }: { open: boolean; onClose: () => voi
 
 /* ── Cart Drawer ───────────────────────────────────────── */
 export function CartDrawer() {
-  const { items, count, total, drawerOpen, closeDrawer, clearCart } = useCart()
+  const { items, count, total, drawerOpen, closeDrawer, clearCart, hydrated, openDrawer } = useCart()
   const { user, loading: authLoading } = useAuth()
   const [showLoginModal, setShowLoginModal] = useState(false)
   const [profileData, setProfileData] = useState<{ fullName: string; phone: string } | null>(null)
@@ -234,6 +234,16 @@ export function CartDrawer() {
       })
     })
   }, [user])
+
+  useEffect(() => {
+    if (!user || authLoading || !hydrated) return
+    const url = new URL(window.location.href)
+    if (url.searchParams.get('continueOrder') !== '1') return
+
+    url.searchParams.delete('continueOrder')
+    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`)
+    openDrawer()
+  }, [user, authLoading, hydrated, openDrawer])
 
   // Lock body scroll when open
   useEffect(() => {
